@@ -14,3 +14,16 @@ services:
       - WARRIOR_RUN_DIR=/warrior
     volumes:
       - /mnt/Seagate_3000/warrior:/warrior
+    networks:
+      - default
+      - proxy_net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy_net"
+      - "traefik.http.routers.warrior.rule=Host(`warrior.server.local`)"
+      - "traefik.http.routers.warrior.entrypoints=web"
+      - "traefik.http.services.warrior.loadbalancer.server.port=8001"
+
+networks:
+  proxy_net:
+    external: true
